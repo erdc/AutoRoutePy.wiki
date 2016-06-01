@@ -3,7 +3,7 @@
 ```python
 #How to import
 from AutoRoutePy.prepare import prepare_autoroute_multiprocess
-#Location
+#Function
 prepare_autoroute_multiprocess(watershed_folder,
                                autoroute_executable_location,
                                stream_network_shapefile,
