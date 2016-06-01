@@ -1,6 +1,5 @@
-###Prepare infividual inputs
-This is the modt fine grained method. To begin, initialize the AutoRoutePrepare class with the location of the AutoRoute
-exetutable, the path to your elevation raster, and the path to your stream network
+This is the fine grained method. To begin, initialize the AutoRoutePrepare class with the location of the AutoRoute
+executable, the path to your elevation raster, and the path to your stream network
 shapefile.
 
 ```python
