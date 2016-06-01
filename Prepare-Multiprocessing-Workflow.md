@@ -1,4 +1,3 @@
-## Prepare multiple inputs using multiprocessing.
 ### Function definition:
 ```python
 #How to import
