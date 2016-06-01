@@ -49,7 +49,8 @@ file to be inside of its own folder within the main watershed folder.
 
 WARNING: The land use raster must be in the same projection as your elevation raster! If it is not in the same projection, either reproject using a GIS tool or use the *reproject_lu_raster* function (from RAPIDpy.prepare import reproject_lu_raster).
 
-####Mode 1: Basic - just elevation DEM and stream network (NO STREAMFLOW)
+####Mode 1: Basic (NO STREAMFLOW)
+In this example, it shows how to prepare inputs with just an elevation DEM and stream network shapefile.
 ```python
 from AutoRoutePy.prepare import prepare_autoroute_multiprocess
 prepare_autoroute_multiprocess(watershed_folder='/autoroute-io/input/watershed_directory',
