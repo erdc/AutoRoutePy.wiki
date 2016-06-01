@@ -53,6 +53,7 @@ WARNING: The land use raster must be in the same projection as your elevation ra
 In this example, it shows how to prepare inputs with just an elevation DEM and stream network shapefile.
 ```python
 from AutoRoutePy.prepare import prepare_autoroute_multiprocess
+
 prepare_autoroute_multiprocess(watershed_folder='/autoroute-io/input/watershed_directory',
                                autoroute_executable_location='/AutoRoute/src/autoroute',
                                stream_network_shapefile='/path/to/river_network.shp',
@@ -83,6 +84,8 @@ Once your land use raster is in the correct projection, use this process to gene
 manning n raster.
 
 ```python
+from AutoRoutePy.prepare import prepare_autoroute_multiprocess
+
 land_use_to_mannning_n_table = '/AutoRoute/mannings_n_tabes/AR_Manning_n_for_NLCD_LOW.txt'
 
 prepare_autoroute_multiprocess(watershed_folder='/autoroute-io/input/watershed_directory',
@@ -107,6 +110,8 @@ only the basic mode will be shown here.
 In this mode it will search for the peak from the entire simulation unless bounds are given from *date_peak_search_start* or *from the date_peak_search_end*.
 ```python
 from datetime import datetime
+from AutoRoutePy.prepare import prepare_autoroute_multiprocess
+
 prepare_autoroute_multiprocess(watershed_folder='/autoroute-io/input/watershed_directory',
                                autoroute_executable_location='/AutoRoute/src/autoroute',
                                stream_network_shapefile='/path/to/river_network.shp',
@@ -123,6 +128,8 @@ prepare_autoroute_multiprocess(watershed_folder='/autoroute-io/input/watershed_d
 ```
 #####Mode 3.2: Streamflow from shapefile field
 ```python
+from AutoRoutePy.prepare import prepare_autoroute_multiprocess
+
 prepare_autoroute_multiprocess(watershed_folder='/autoroute-io/input/watershed_directory',
                                autoroute_executable_location='/AutoRoute/src/autoroute',
                                stream_network_shapefile='/path/to/river_network.shp',
@@ -137,6 +144,8 @@ prepare_autoroute_multiprocess(watershed_folder='/autoroute-io/input/watershed_d
 ```
 #####Mode 3.3: Streamflow from return period file
 ```python
+from AutoRoutePy.prepare import prepare_autoroute_multiprocess
+
 prepare_autoroute_multiprocess(watershed_folder='/autoroute-io/input/watershed_directory',
                                autoroute_executable_location='/AutoRoute/src/autoroute',
                                stream_network_shapefile='/path/to/river_network.shp',
