@@ -87,14 +87,14 @@ land_use_to_mannning_n_table = '/AutoRoute/mannings_n_tabes/AR_Manning_n_for_NLC
 prepare_autoroute_multiprocess(watershed_folder='/autoroute-io/input/watershed_directory',
                                autoroute_executable_location='/AutoRoute/src/autoroute',
                                stream_network_shapefile='/path/to/river_network.shp',
-                               log_directory="/path/to/logs", #path to multiprocessing logs
+                               log_directory="/path/to/logs",
                                land_use_raster=reprojected_land_use_raster,
                                manning_n_table=land_use_to_mannning_n_table,
-                               #dem_extension='img', #default is img
-                               #river_id='COMID', #default is COMID
-                               #slope_id='SLOPE', #default is SLOPE
-                               #default_manning_n=0.035, #default is 0.035
-                               #num_cpus=1 #number of cpus to use in process (default is all)
+                               #dem_extension='img',
+                               #river_id='COMID',
+                               #slope_id='SLOPE',
+                               #default_manning_n=0.035,
+                               #num_cpus=1
                                )
 ```
 
@@ -109,32 +109,44 @@ from datetime import datetime
 prepare_autoroute_multiprocess(watershed_folder='/autoroute-io/input/watershed_directory',
                                autoroute_executable_location='/AutoRoute/src/autoroute',
                                stream_network_shapefile='/path/to/river_network.shp',
-                               log_directory="/path/to/logs", #path to multiprocessing logs
-                               #dem_extension='img', #default is img
-                               #river_id='COMID', #default is COMID
-                               #slope_id='SLOPE', #default is SLOPE
-                               #default_manning_n=0.035, #default is 0.035
-                               rapid_output_file="/path/to/Qout.nc", #path to RAPID output file to be used
+                               log_directory="/path/to/logs",
+                               #dem_extension='img',
+                               #river_id='COMID',
+                               #slope_id='SLOPE',
+                               #default_manning_n=0.035,
+                               rapid_output_file="/path/to/Qout.nc",
                                #date_peak_search_start=datetime(1990, 1, 1), #optional
                                #date_peak_search_end=datetime(1990, 3, 5), #optional
-                               #num_cpus=1 #number of cpus to use in process (default is all)
+                               #num_cpus=1
                                )
 ```
-
-#####Mode 3.2: Streamflow from return period file
+#####Mode 3.2: Streamflow from shapefile field
 ```python
-from datetime import datetime
 prepare_autoroute_multiprocess(watershed_folder='/autoroute-io/input/watershed_directory',
                                autoroute_executable_location='/AutoRoute/src/autoroute',
                                stream_network_shapefile='/path/to/river_network.shp',
-                               log_directory="/path/to/logs", #path to multiprocessing logs
-                               #dem_extension='img', #default is img
-                               #river_id='COMID', #default is COMID
-                               #slope_id='SLOPE', #default is SLOPE
-                               #default_manning_n=0.035, #default is 0.035
-                               #valid return_periods -> 'max_flow','return_period_20','return_period_10','return_period_2'
+                               log_directory="/path/to/logs",
+                               #dem_extension='img',
+                               #river_id='COMID',
+                               #slope_id='SLOPE',
+                               streamflow_id='Flow_500',
+                               #default_manning_n=0.035,
+                               #num_cpus=1
+                               )
+```
+#####Mode 3.3: Streamflow from return period file
+```python
+prepare_autoroute_multiprocess(watershed_folder='/autoroute-io/input/watershed_directory',
+                               autoroute_executable_location='/AutoRoute/src/autoroute',
+                               stream_network_shapefile='/path/to/river_network.shp',
+                               log_directory="/path/to/logs",
+                               #dem_extension='img',
+                               #river_id='COMID',
+                               #slope_id='SLOPE',
+                               #default_manning_n=0.035,
+                               #NOTE: valid return_periods -> 'max_flow','return_period_20','return_period_10','return_period_2'
                                return_period="return_period_20", 
                                return_period_file="/path/to/return_period.nc", 
-                               #num_cpus=1 #number of cpus to use in process (default is all)
+                               #num_cpus=1
                                )
 ```
