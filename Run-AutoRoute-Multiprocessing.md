@@ -35,7 +35,6 @@ run_autoroute_multiprocess(autoroute_executable_location,
 |*river_id*|String|(Optional) This is the unique identifier field in the stream network shapefile.|"COMID"|
 |*streamflow_id*|String|(Optional) This is the streamflow peak field in the stream network shapefile.||
 |*stream_network_shapefile*|String|Path to stream network shapefile with unique id and peak streamflow for each stream segment.||
-
 |*mode*|String|(Optional) This is the multiprocessing mode. Valid modes are "multiprocessing" and "htcondor"|"multiprocessing"|
 |*delete_flood_raster*|Boolean|(Optional) If set to True, this will remove flood inundation extents rasters at the end of the simulation.|False|
 |*generate_floodmap_shapefile*|Boolean|(Optional) If set to True, this will convert the flood inundation extents raster to a shapefile.|False|
