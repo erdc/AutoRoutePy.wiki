@@ -1,4 +1,3 @@
-## Prepare multiple inputs using workflow.
 ### Function definition:
 ```python
 #How to import
