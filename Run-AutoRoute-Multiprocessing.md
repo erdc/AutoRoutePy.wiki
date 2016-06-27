@@ -63,7 +63,6 @@ autoroute_watershed_output_directory = '/autoroute-io/output/watershed-directory
 autoroute_executable_location = '/AutoRoute/src/autoroute'
 log_dir = '/logs'
 
-#run based on return period data
 run_autoroute_multiprocess(autoroute_input_directory=autoroute_watershed_input_directory, 
                            autoroute_output_directory=autoroute_watershed_output_directory, 
                            log_directory=log_dir,
@@ -88,7 +87,6 @@ autoroute_watershed_input_directory = '/autoroute-io/input/watershed-directory'
 autoroute_watershed_output_directory = '/autoroute-io/output/watershed-directory' 
 condor_log_dir = '/condor_logs'
 
-#run based on return period data
 rapid_output_file = '/rapid-io/output/watershed-directory/Qout_lis_1980to2014.nc'
 run_autoroute_multiprocess(autoroute_input_directory=autoroute_watershed_input_directory, 
                            autoroute_output_directory=autoroute_watershed_output_directory, 
@@ -115,7 +113,6 @@ autoroute_watershed_input_directory = '/autoroute-io/input/watershed-directory'
 autoroute_watershed_output_directory = '/autoroute-io/output/watershed-directory' 
 log_dir = '/logs'
 
-#run based on return period data
 stream_network = '/path/to/stream_network.shp'
 run_autoroute_multiprocess(autoroute_input_directory=autoroute_watershed_input_directory,
                            autoroute_output_directory=autoroute_watershed_output_directory,
@@ -155,6 +152,38 @@ run_autoroute_multiprocess(autoroute_input_directory=autoroute_watershed_input_d
                            #mode="multiprocess", 
                            delete_flood_raster=True, 
                            generate_floodmap_shapefile=True, 
+                           #wait_for_all_processes_to_finish=True 
+                           )
+
+```
+####Example 5: Use AutoRoute manager to modify default parameters
+This example shows how you can use the AutoRoute class as a manager for your defaults. You simply name one of AutoRoute's parameters as an input.
+
+For more parameters, see: https://github.com/erdc-cm/AutoRoute/tree/cgdal#autoroute-parameters
+
+```python
+from AutoRoutePy import AutoRoute
+from AutoRoutePy.run import run_autoroute_multiprocess
+
+autoroute_watershed_input_directory = '/autoroute-io/input/watershed-directory'
+autoroute_watershed_output_directory = '/autoroute-io/output/watershed-directory' 
+autoroute_executable_location = '/AutoRoute/src/autoroute'
+log_dir = '/logs'
+
+auto_mng = AutoRoute(autoroute_executable_location,
+                     x_section_dist=5000.0,
+                     low_spot_range=15,
+                     degree_manipulation=6.1,
+                     degree_interval=0.1
+                     )
+
+run_autoroute_multiprocess(autoroute_input_directory=autoroute_watershed_input_directory, 
+                           autoroute_output_directory=autoroute_watershed_output_directory, 
+                           log_directory=log_dir,
+                           autoroute_manager=auto_mng,
+                           #mode="multiprocess", 
+                           #delete_flood_raster=False,
+                           #generate_floodmap_shapefile=False, 
                            #wait_for_all_processes_to_finish=True 
                            )
 
