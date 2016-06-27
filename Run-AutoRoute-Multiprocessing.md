@@ -73,7 +73,8 @@ run_autoroute_multiprocess(autoroute_input_directory=autoroute_watershed_input_d
                            #generate_flood_map_raster=True, 
                            #generate_flood_depth_raster=False, 
                            #generate_floodmap_shapefile=False, 
-                           #wait_for_all_processes_to_finish=True 
+                           #wait_for_all_processes_to_finish=True,
+                           #num_cpus=2, 
                            )
 
 ```
@@ -102,7 +103,8 @@ run_autoroute_multiprocess(autoroute_input_directory=autoroute_watershed_input_d
                            #generate_flood_map_raster=True, 
                            #generate_flood_depth_raster=False, 
                            #generate_floodmap_shapefile=False, 
-                           #wait_for_all_processes_to_finish=True
+                           #wait_for_all_processes_to_finish=True,
+                           #num_cpus=2, 
                            )
 
 ```
@@ -129,7 +131,8 @@ run_autoroute_multiprocess(autoroute_input_directory=autoroute_watershed_input_d
                            #generate_flood_map_raster=True, 
                            #generate_flood_depth_raster=False, 
                            #generate_floodmap_shapefile=False,
-                           #wait_for_all_processes_to_finish=True
+                           #wait_for_all_processes_to_finish=True,
+                           #num_cpus=2, 
                            )
 
 ```
@@ -159,6 +162,7 @@ run_autoroute_multiprocess(autoroute_input_directory=autoroute_watershed_input_d
                            #generate_flood_depth_raster=False, 
                            generate_floodmap_shapefile=True, 
                            #wait_for_all_processes_to_finish=True 
+                           #num_cpus=2, 
                            )
 
 ```
@@ -192,6 +196,7 @@ run_autoroute_multiprocess(autoroute_input_directory=autoroute_watershed_input_d
                            #generate_flood_depth_raster=False, 
                            #generate_floodmap_shapefile=False, 
                            #wait_for_all_processes_to_finish=True 
+                           #num_cpus=2, 
                            )
 
 ```
