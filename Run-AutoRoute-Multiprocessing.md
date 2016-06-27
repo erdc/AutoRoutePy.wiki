@@ -17,7 +17,8 @@ run_autoroute_multiprocess(autoroute_input_directory,
                            streamflow_id="",
                            stream_network_shapefile="",
                            mode="multiprocess",
-                           delete_flood_raster=False,
+                           generate_flood_map_raster=True,
+                           generate_flood_depth_raster=False,
                            generate_floodmap_shapefile=False,
                            wait_for_all_processes_to_finish=True,
                            num_cpus=-17
@@ -39,8 +40,9 @@ run_autoroute_multiprocess(autoroute_input_directory,
 |*streamflow_id*|String|(Optional) This is the streamflow peak field in the stream network shapefile.||
 |*stream_network_shapefile*|String|Path to stream network shapefile with unique id and peak streamflow for each stream segment.||
 |*mode*|String|(Optional) This is the multiprocessing mode. Valid modes are "multiprocessing" and "htcondor"|"multiprocessing"|
-|*delete_flood_raster*|Boolean|(Optional) If set to True, this will remove flood inundation extents rasters at the end of the simulation.|False|
-|*generate_floodmap_shapefile*|Boolean|(Optional) If set to True, this will convert the flood inundation extents raster to a shapefile.|False|
+|*generate_flood_map_raster*|Boolean|(Optional) If set to True, this will generate the flood inundation extents rasters in the simulation.|True|
+|*generate_flood_depth_raster*|Boolean|(Optional) If set to True, this will generate the flood depth rasters in the simulation.|False|
+|*generate_floodmap_shapefile*|Boolean|(Optional) If set to True, this will both generate and convert the flood inundation extents raster to a shapefile. If *generate_flood_map_raster* is not set to true, flood extents rasters will be deleted. |False|
 |*wait_for_all_processes_to_finish*|Boolean|(Optional) If set to False, this will convert the flood inundation extents raster to a shapefile.|False|
 |*num_cpus*|Int|(Optional) This is the number of CPUs to use in the process.|Use all CPUs|
 
@@ -68,7 +70,8 @@ run_autoroute_multiprocess(autoroute_input_directory=autoroute_watershed_input_d
                            log_directory=log_dir,
                            autoroute_executable_location=autoroute_executable_location,
                            #mode="multiprocess", 
-                           #delete_flood_raster=False,
+                           #generate_flood_map_raster=True, 
+                           #generate_flood_depth_raster=False, 
                            #generate_floodmap_shapefile=False, 
                            #wait_for_all_processes_to_finish=True 
                            )
@@ -96,7 +99,8 @@ run_autoroute_multiprocess(autoroute_input_directory=autoroute_watershed_input_d
                            #date_peak_search_start=datetime(1990, 1, 1),
                            #date_peak_search_end=datetime(1990, 3, 5),
                            mode="htcondor",
-                           #delete_flood_raster=False, 
+                           #generate_flood_map_raster=True, 
+                           #generate_flood_depth_raster=False, 
                            #generate_floodmap_shapefile=False, 
                            #wait_for_all_processes_to_finish=True
                            )
@@ -122,7 +126,8 @@ run_autoroute_multiprocess(autoroute_input_directory=autoroute_watershed_input_d
                            #river_id='COMID',
                            streamflow_id='Flow_50',
                            #mode="multiprocess",
-                           #delete_flood_raster=False,
+                           #generate_flood_map_raster=True, 
+                           #generate_flood_depth_raster=False, 
                            #generate_floodmap_shapefile=False,
                            #wait_for_all_processes_to_finish=True
                            )
@@ -150,7 +155,8 @@ run_autoroute_multiprocess(autoroute_input_directory=autoroute_watershed_input_d
                            return_period='return_period_20', 
                            return_period_file=return_period_file,
                            #mode="multiprocess", 
-                           delete_flood_raster=True, 
+                           generate_flood_map_raster=False, 
+                           #generate_flood_depth_raster=False, 
                            generate_floodmap_shapefile=True, 
                            #wait_for_all_processes_to_finish=True 
                            )
@@ -182,7 +188,8 @@ run_autoroute_multiprocess(autoroute_input_directory=autoroute_watershed_input_d
                            log_directory=log_dir,
                            autoroute_manager=auto_mng,
                            #mode="multiprocess", 
-                           #delete_flood_raster=False,
+                           #generate_flood_map_raster=True, 
+                           #generate_flood_depth_raster=False, 
                            #generate_floodmap_shapefile=False, 
                            #wait_for_all_processes_to_finish=True 
                            )
