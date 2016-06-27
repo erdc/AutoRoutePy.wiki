@@ -7,6 +7,8 @@
 ```
 $ git clone https://github.com/erdc-cm/AutoRoutePy.git
 $ cd AutoRoutePy
+$ git submodule init
+$ git submodule update
 ```
 To install:
 ```
