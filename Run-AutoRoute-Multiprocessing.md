@@ -19,7 +19,7 @@ run_autoroute_multiprocess(autoroute_input_directory,
                            mode="multiprocess",
                            generate_flood_map_raster=True,
                            generate_flood_depth_raster=False,
-                           generate_floodmap_shapefile=False,
+                           generate_flood_map_shapefile=False,
                            wait_for_all_processes_to_finish=True,
                            num_cpus=-17
                           )
@@ -42,7 +42,7 @@ run_autoroute_multiprocess(autoroute_input_directory,
 |*mode*|String|(Optional) This is the multiprocessing mode. Valid modes are "multiprocessing" and "htcondor"|"multiprocessing"|
 |*generate_flood_map_raster*|Boolean|(Optional) If set to True, this will generate the flood inundation extents rasters in the simulation.|True|
 |*generate_flood_depth_raster*|Boolean|(Optional) If set to True, this will generate the flood depth rasters in the simulation.|False|
-|*generate_floodmap_shapefile*|Boolean|(Optional) If set to True, this will both generate and convert the flood inundation extents raster to a shapefile. If *generate_flood_map_raster* is not set to true, flood extents rasters will be deleted. |False|
+|*generate_flood_map_shapefile*|Boolean|(Optional) If set to True, this will both generate and convert the flood inundation extents raster to a shapefile. If *generate_flood_map_raster* is not set to true, flood extents rasters will be deleted. |False|
 |*wait_for_all_processes_to_finish*|Boolean|(Optional) If set to False, this will convert the flood inundation extents raster to a shapefile.|False|
 |*num_cpus*|Int|(Optional) This is the number of CPUs to use in the process.|Use all CPUs|
 
@@ -72,7 +72,7 @@ run_autoroute_multiprocess(autoroute_input_directory=autoroute_watershed_input_d
                            #mode="multiprocess", 
                            #generate_flood_map_raster=True, 
                            #generate_flood_depth_raster=False, 
-                           #generate_floodmap_shapefile=False, 
+                           #generate_flood_map_shapefile=False, 
                            #wait_for_all_processes_to_finish=True,
                            #num_cpus=2, 
                            )
@@ -102,7 +102,7 @@ run_autoroute_multiprocess(autoroute_input_directory=autoroute_watershed_input_d
                            mode="htcondor",
                            #generate_flood_map_raster=True, 
                            #generate_flood_depth_raster=False, 
-                           #generate_floodmap_shapefile=False, 
+                           #generate_flood_map_shapefile=False, 
                            #wait_for_all_processes_to_finish=True,
                            #num_cpus=2, 
                            )
@@ -130,7 +130,7 @@ run_autoroute_multiprocess(autoroute_input_directory=autoroute_watershed_input_d
                            #mode="multiprocess",
                            #generate_flood_map_raster=True, 
                            #generate_flood_depth_raster=False, 
-                           #generate_floodmap_shapefile=False,
+                           #generate_flood_map_shapefile=False,
                            #wait_for_all_processes_to_finish=True,
                            #num_cpus=2, 
                            )
@@ -160,7 +160,7 @@ run_autoroute_multiprocess(autoroute_input_directory=autoroute_watershed_input_d
                            #mode="multiprocess", 
                            generate_flood_map_raster=False, 
                            #generate_flood_depth_raster=False, 
-                           generate_floodmap_shapefile=True, 
+                           generate_flood_map_shapefile=True, 
                            #wait_for_all_processes_to_finish=True 
                            #num_cpus=2, 
                            )
@@ -194,7 +194,7 @@ run_autoroute_multiprocess(autoroute_input_directory=autoroute_watershed_input_d
                            #mode="multiprocess", 
                            #generate_flood_map_raster=True, 
                            #generate_flood_depth_raster=False, 
-                           #generate_floodmap_shapefile=False, 
+                           #generate_flood_map_shapefile=False, 
                            #wait_for_all_processes_to_finish=True 
                            #num_cpus=2, 
                            )
