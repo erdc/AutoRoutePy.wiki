@@ -184,7 +184,7 @@ auto_mng = AutoRoute(autoroute_executable_location,
                      x_section_dist=5000.0,
                      low_spot_range=15,
                      degree_manipulation=6.1,
-                     degree_interval=0.1
+                     degree_interval=1.5
                      )
 
 run_autoroute_multiprocess(autoroute_input_directory=autoroute_watershed_input_directory, 
