@@ -4,6 +4,11 @@
 - (Optional) HTCondor & condorpy. See: https://github.com/erdc-cm/spt_ecmwf_autorapid_process
 
 ##Installation
+###PART 1: Install AutoRoute
+See: https://github.com/erdc-cm/AutoRoute/tree/cgdal 
+###PART 2: Install python dependencies
+See: https://github.com/erdc-cm/RAPIDpy/wiki/Installation
+###PART 3: Install AutoRoutePy
 ```
 $ git clone https://github.com/erdc-cm/AutoRoutePy.git
 $ cd AutoRoutePy
