@@ -59,24 +59,29 @@ This example demonstrates a basic AutoRoute run with all inputs pre-generated be
 
 ```python
 from AutoRoutePy.run import run_autoroute_multiprocess
+from multiprocessing import freeze_support #for WINDOWS 
 
-autoroute_watershed_input_directory = '/autoroute-io/input/watershed-directory'
-autoroute_watershed_output_directory = '/autoroute-io/output/watershed-directory' 
-autoroute_executable_location = '/AutoRoute/src/autoroute'
-log_dir = '/logs'
+def main():
+    autoroute_watershed_input_directory = '/autoroute-io/input/watershed-directory'
+    autoroute_watershed_output_directory = '/autoroute-io/output/watershed-directory' 
+    autoroute_executable_location = '/AutoRoute/src/autoroute'
+    log_dir = '/logs'
 
-run_autoroute_multiprocess(autoroute_input_directory=autoroute_watershed_input_directory, 
-                           autoroute_output_directory=autoroute_watershed_output_directory, 
-                           log_directory=log_dir,
-                           autoroute_executable_location=autoroute_executable_location,
-                           #mode="multiprocess", 
-                           #generate_flood_map_raster=True, 
-                           #generate_flood_depth_raster=False, 
-                           #generate_flood_map_shapefile=False, 
-                           #wait_for_all_processes_to_finish=True,
-                           #num_cpus=2, 
-                           )
+    run_autoroute_multiprocess(autoroute_input_directory=autoroute_watershed_input_directory, 
+                               autoroute_output_directory=autoroute_watershed_output_directory, 
+                               log_directory=log_dir,
+                               autoroute_executable_location=autoroute_executable_location,
+                               #mode="multiprocess", 
+                               #generate_flood_map_raster=True, 
+                               #generate_flood_depth_raster=False, 
+                               #generate_flood_map_shapefile=False, 
+                               #wait_for_all_processes_to_finish=True,
+                               #num_cpus=2, 
+                               )
 
+if __name__=="__main__":
+    freeze_support() #for WINDOWS 
+    main()
 ```
 
 ####Example 2: Using RAPID Qout file with HTCondor
@@ -85,56 +90,66 @@ This example also demonstrates how to run AutoRoute with the addition of adding 
 ```python
 from datetime import datetime
 from AutoRoutePy.run import run_autoroute_multiprocess
+from multiprocessing import freeze_support #for WINDOWS 
 
-autoroute_executable_location = '/AutoRoute/src/autoroute'
-autoroute_watershed_input_directory = '/autoroute-io/input/watershed-directory'
-autoroute_watershed_output_directory = '/autoroute-io/output/watershed-directory' 
-condor_log_dir = '/condor_logs'
+def main():
+    autoroute_executable_location = '/AutoRoute/src/autoroute'
+    autoroute_watershed_input_directory = '/autoroute-io/input/watershed-directory'
+    autoroute_watershed_output_directory = '/autoroute-io/output/watershed-directory' 
+    condor_log_dir = '/condor_logs'
 
-rapid_output_file = '/rapid-io/output/watershed-directory/Qout_lis_1980to2014.nc'
-run_autoroute_multiprocess(autoroute_input_directory=autoroute_watershed_input_directory, 
-                           autoroute_output_directory=autoroute_watershed_output_directory, 
-                           log_directory=condor_init_dir,
-                           autoroute_executable_location=autoroute_executable_location,
-                           rapid_output_file=rapid_output_file,
-                           #date_peak_search_start=datetime(1990, 1, 1),
-                           #date_peak_search_end=datetime(1990, 3, 5),
-                           mode="htcondor",
-                           #generate_flood_map_raster=True, 
-                           #generate_flood_depth_raster=False, 
-                           #generate_flood_map_shapefile=False, 
-                           #wait_for_all_processes_to_finish=True,
-                           #num_cpus=2, 
-                           )
+    rapid_output_file = '/rapid-io/output/watershed-directory/Qout_lis_1980to2014.nc'
+    run_autoroute_multiprocess(autoroute_input_directory=autoroute_watershed_input_directory, 
+                               autoroute_output_directory=autoroute_watershed_output_directory, 
+                               log_directory=condor_init_dir,
+                               autoroute_executable_location=autoroute_executable_location,
+                               rapid_output_file=rapid_output_file,
+                               #date_peak_search_start=datetime(1990, 1, 1),
+                               #date_peak_search_end=datetime(1990, 3, 5),
+                               mode="htcondor",
+                               #generate_flood_map_raster=True, 
+                               #generate_flood_depth_raster=False, 
+                               #generate_flood_map_shapefile=False, 
+                               #wait_for_all_processes_to_finish=True,
+                               #num_cpus=2, 
+                               )
 
+if __name__=="__main__":
+    freeze_support() #for WINDOWS 
+    main()
 ```
 ####Example 3: Using shapefile peakflow with multiprocessing
 This example demonstrates how to use peakflows in a shapefile in an AutoRoute simulation.
 
 ```python
 from AutoRoutePy.run import run_autoroute_multiprocess
+from multiprocessing import freeze_support #for WINDOWS 
 
-autoroute_executable_location = '/AutoRoute/src/autoroute'
-autoroute_watershed_input_directory = '/autoroute-io/input/watershed-directory'
-autoroute_watershed_output_directory = '/autoroute-io/output/watershed-directory' 
-log_dir = '/logs'
+def main():
+    autoroute_executable_location = '/AutoRoute/src/autoroute'
+    autoroute_watershed_input_directory = '/autoroute-io/input/watershed-directory'
+    autoroute_watershed_output_directory = '/autoroute-io/output/watershed-directory' 
+    log_dir = '/logs'
 
-stream_network = '/path/to/stream_network.shp'
-run_autoroute_multiprocess(autoroute_input_directory=autoroute_watershed_input_directory,
-                           autoroute_output_directory=autoroute_watershed_output_directory,
-                           log_directory=log_dir,
-                           autoroute_executable_location=autoroute_executable_location,  
-                           stream_network_shapefile=stream_network,
-                           #river_id='COMID',
-                           streamflow_id='Flow_50',
-                           #mode="multiprocess",
-                           #generate_flood_map_raster=True, 
-                           #generate_flood_depth_raster=False, 
-                           #generate_flood_map_shapefile=False,
-                           #wait_for_all_processes_to_finish=True,
-                           #num_cpus=2, 
-                           )
+    stream_network = '/path/to/stream_network.shp'
+    run_autoroute_multiprocess(autoroute_input_directory=autoroute_watershed_input_directory,
+                               autoroute_output_directory=autoroute_watershed_output_directory,
+                               log_directory=log_dir,
+                               autoroute_executable_location=autoroute_executable_location,  
+                               stream_network_shapefile=stream_network,
+                               #river_id='COMID',
+                               streamflow_id='Flow_50',
+                               #mode="multiprocess",
+                               #generate_flood_map_raster=True, 
+                               #generate_flood_depth_raster=False, 
+                               #generate_flood_map_shapefile=False,
+                               #wait_for_all_processes_to_finish=True,
+                               #num_cpus=2, 
+                               )
 
+if __name__=="__main__":
+    freeze_support() #for WINDOWS 
+    main()
 ```
 
 ####Example 4: Using return period file with multiprocessing
@@ -143,28 +158,33 @@ how you can use the defaults to generate the flood map shapefile and delete the 
 
 ```python
 from AutoRoutePy.run import run_autoroute_multiprocess
+from multiprocessing import freeze_support #for WINDOWS 
 
-autoroute_executable_location = '/AutoRoute/src/autoroute'
-autoroute_watershed_input_directory = '/autoroute-io/input/watershed-directory'
-autoroute_watershed_output_directory = '/autoroute-io/output/watershed-directory' 
-log_dir = '/logs'
+def main():
+    autoroute_executable_location = '/AutoRoute/src/autoroute'
+    autoroute_watershed_input_directory = '/autoroute-io/input/watershed-directory'
+    autoroute_watershed_output_directory = '/autoroute-io/output/watershed-directory' 
+    log_dir = '/logs'
 
-#run based on return period data
-return_period_file = '/rapid-io/output/watershed-directory/return_periods.nc'
-run_autoroute_multiprocess(autoroute_input_directory=autoroute_watershed_input_directory,
-                           autoroute_output_directory=autoroute_watershed_output_directory, 
-                           log_directory=log_dir,
-                           autoroute_executable_location=autoroute_executable_location,
-                           return_period='return_period_20', 
-                           return_period_file=return_period_file,
-                           #mode="multiprocess", 
-                           generate_flood_map_raster=False, 
-                           #generate_flood_depth_raster=False, 
-                           generate_flood_map_shapefile=True, 
-                           #wait_for_all_processes_to_finish=True 
-                           #num_cpus=2, 
-                           )
+    #run based on return period data
+    return_period_file = '/rapid-io/output/watershed-directory/return_periods.nc'
+    run_autoroute_multiprocess(autoroute_input_directory=autoroute_watershed_input_directory,
+                               autoroute_output_directory=autoroute_watershed_output_directory, 
+                               log_directory=log_dir,
+                               autoroute_executable_location=autoroute_executable_location,
+                               return_period='return_period_20', 
+                               return_period_file=return_period_file,
+                               #mode="multiprocess", 
+                               generate_flood_map_raster=False, 
+                               #generate_flood_depth_raster=False, 
+                               generate_flood_map_shapefile=True, 
+                               #wait_for_all_processes_to_finish=True 
+                               #num_cpus=2, 
+                               )
 
+if __name__=="__main__":
+    freeze_support() #for WINDOWS 
+    main()
 ```
 ####Example 5: Use AutoRoute manager to modify default parameters
 This example shows how you can use the AutoRoute class as a manager for your defaults. You simply name one of AutoRoute's parameters as an input.
@@ -174,29 +194,34 @@ For more parameters, see: https://github.com/erdc-cm/AutoRoute/tree/cgdal#autoro
 ```python
 from AutoRoutePy import AutoRoute
 from AutoRoutePy.run import run_autoroute_multiprocess
+from multiprocessing import freeze_support #for WINDOWS 
 
-autoroute_watershed_input_directory = '/autoroute-io/input/watershed-directory'
-autoroute_watershed_output_directory = '/autoroute-io/output/watershed-directory' 
-autoroute_executable_location = '/AutoRoute/src/autoroute'
-log_dir = '/logs'
+def main():
+    autoroute_watershed_input_directory = '/autoroute-io/input/watershed-directory'
+    autoroute_watershed_output_directory = '/autoroute-io/output/watershed-directory' 
+    autoroute_executable_location = '/AutoRoute/src/autoroute'
+    log_dir = '/logs'
 
-auto_mng = AutoRoute(autoroute_executable_location,
-                     x_section_dist=5000.0,
-                     low_spot_range=15,
-                     degree_manipulation=6.1,
-                     degree_interval=1.5
-                     )
+    auto_mng = AutoRoute(autoroute_executable_location,
+                         x_section_dist=5000.0,
+                         low_spot_range=15,
+                         degree_manipulation=6.1,
+                         degree_interval=1.5
+                         )
 
-run_autoroute_multiprocess(autoroute_input_directory=autoroute_watershed_input_directory, 
-                           autoroute_output_directory=autoroute_watershed_output_directory, 
-                           log_directory=log_dir,
-                           autoroute_manager=auto_mng,
-                           #mode="multiprocess", 
-                           #generate_flood_map_raster=True, 
-                           #generate_flood_depth_raster=False, 
-                           #generate_flood_map_shapefile=False, 
-                           #wait_for_all_processes_to_finish=True 
-                           #num_cpus=2, 
-                           )
+    run_autoroute_multiprocess(autoroute_input_directory=autoroute_watershed_input_directory, 
+                               autoroute_output_directory=autoroute_watershed_output_directory, 
+                               log_directory=log_dir,
+                               autoroute_manager=auto_mng,
+                               #mode="multiprocess", 
+                               #generate_flood_map_raster=True, 
+                               #generate_flood_depth_raster=False, 
+                               #generate_flood_map_shapefile=False, 
+                               #wait_for_all_processes_to_finish=True 
+                               #num_cpus=2, 
+                               )
 
+if __name__=="__main__":
+    freeze_support() #for WINDOWS 
+    main()
 ```
