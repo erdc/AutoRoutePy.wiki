@@ -10,7 +10,7 @@ See: https://github.com/erdc-cm/AutoRoute/tree/cgdal
 ###PART 2: Install python dependencies
 
 ####a. Install RAPIDpy dependencies
-See: https://github.com/erdc-cm/RAPIDpy/wiki/Installation#step-2-install-python-packages
+See: http://rapidpy.readthedocs.io/en/latest/installation.html
 
 Additional packages you may need if you used Anaconda/Miniconda:
 ```
