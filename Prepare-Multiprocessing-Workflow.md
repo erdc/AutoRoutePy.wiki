@@ -1,3 +1,20 @@
+### Folder Organization:
+
+You will need to organize your DEM files such that your main directory has a folder for each DEM file.
+
+AutoRoutePy has a script to convert the folder of DEMs to the correct format. 
+
+Note: It only works if all files associated with the DEM have the same base filename (Ex. elevation.tif, elevation.prj ...)
+
+```python
+
+from AutoRoutePy.prepare import organize_dem
+
+organize_dem(input_folder='/path/to/folder/with/dems', 
+             output_folder='/autoroute-io/input/watershed_directory', 
+             dem_ext=".tif")
+```
+
 ### Function definition:
 ```python
 #How to import
