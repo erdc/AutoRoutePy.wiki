@@ -38,7 +38,7 @@ arp.append_slope_to_stream_info_file('HydroID', #the attribute name of the strea
                                      'Avg_Slope') #the attribute name of the stream slope
 ```
 
-###(Optional) Prepare Manning's N Raster
+### (Optional) Prepare Manning's N Raster
 Based on a land use raster and a land use table, you can generate a Manning’s N raster to use with AutoRoute.
 
 WARNING: The land use raster must be in the same projection as your elevation raster! 
@@ -91,7 +91,7 @@ arp = AutoRoutePrepare("", #autoroute_executable_location, - don't need for this
                        river_network_file)
 ```
 From there, you have three options:
-####Create AutoRoute input from single RAPID output
+#### Create AutoRoute input from single RAPID output
 This function grabs the peak within the specified time period.
 If no time period is specified, it searches the whole dataset.
 ```python
@@ -112,7 +112,7 @@ arp.append_streamflow_from_rapid_output(rapid_output_file,
 arp.append_streamflow_from_rapid_output(rapid_output_file)
 
 ```
-####Create AutoRoute input from return period file
+#### Create AutoRoute input from return period file
 If you created a return period file from [RAPIDpy](https://github.com/erdc-cm/RAPIDpy),
 you can add the peak flows from each return period to the stream_info.txt.
 
