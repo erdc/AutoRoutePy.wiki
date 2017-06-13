@@ -3,13 +3,13 @@
 - RAPIDpy. See: https://github.com/erdc-cm/RAPIDpy
 - (Optional) HTCondor & condorpy. See: https://github.com/erdc-cm/spt_ecmwf_autorapid_process
 
-##Installation
-###PART 1: Install AutoRoute
-See: https://github.com/erdc-cm/AutoRoute/tree/cgdal
+## Installation
+### PART 1: Install AutoRoute
+See: https://github.com/erdc-cm/AutoRoute
  
-###PART 2: Install python dependencies
+### PART 2: Install python dependencies
 
-####a. Install RAPIDpy dependencies
+#### a. Install RAPIDpy dependencies
 See: http://rapidpy.readthedocs.io/en/latest/installation.html
 
 Additional packages you may need if you used Anaconda/Miniconda:
@@ -24,7 +24,7 @@ $ python setup.py build
 $ export PYTHONPATH=$HOME/miniconda2/lib/python2.7/site-packages
 $ python setup.py install
 ```
-###PART 3: Install AutoRoutePy
+### PART 3: Install AutoRoutePy
 ```
 $ git clone https://github.com/erdc-cm/AutoRoutePy.git
 $ cd AutoRoutePy
