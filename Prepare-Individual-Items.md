@@ -75,7 +75,7 @@ arp.generate_manning_n_raster(land_use_raster=reprojected_land_use_raster,
                               default_manning_n=0.035)
 ```
 
-###Adding Streamflow to AutoRoute Simulation
+### Adding Streamflow to AutoRoute Simulation
 This is the code that starts the process off:
 ```python
 from AutoRoutePy.prepare import AutoRoutePrepare
@@ -124,7 +124,7 @@ return_period = "return_period_20"
 arp.append_streamflow_from_return_period_file(return_period_file, 
                                               return_period)
 ```
-####Create AutoRoute input from shapefile field
+#### Create AutoRoute input from shapefile field
 If you already have a shapefile with the flow associated with each river segment,
 you can use that as a method for input into the stream_info.txt file.
 
