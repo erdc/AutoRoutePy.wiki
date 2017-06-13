@@ -17,7 +17,7 @@ Additional packages you may need if you used Anaconda/Miniconda:
 $ conda install --yes cryptography
 $ conda install --yes -c https://conda.anaconda.org/ioos optcomplete
 ```
-####b. Install GDAL for python
+#### b. Install GDAL for python
 ```
 $ cd /path/to/gdal-2.0.2/swig/python
 $ python setup.py build
